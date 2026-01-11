@@ -1,0 +1,30 @@
+GfG problem solve 
+https://www.geeksforgeeks.org/problems/minimum-window-subsequence/1class Solution:
+    def minWindow(self, s1, s2):
+        def hlpr(left=0):
+            nonlocal s1,s2
+            cur=left
+            ok=True
+            for ve in s2:
+                tmp=s1.find(ve,cur)
+                if tmp!=-1:
+                    cur=tmp+1
+                else:
+                    ok=False
+                    break
+            if not ok:
+                return -1,-1
+            right=cur
+            for ve in s2[::-1]:
+                cur=s1.rfind(ve,left,cur)
+            left=cur
+            return left,right
+        left=-1
+        mnl,mnr=0,float('inf')
+        while 1:
+            left,right=hlpr(left+1)
+            if left==-1:
+                break
+            if right-left+1<mnr-mnl+1:
+                mnl,mnr=left,right
+        return s1[mnl:mnr] if mnr!=float('inf') else ''
